@@ -16,7 +16,7 @@ pipeline {
                                          sh './venv/bin/pip install -r requirements.txt'
                                   }
                   }
-                  stage{'Build') {
+                  stage('Build') {
                                   steps {
                                          sh './venv/bin/python -m py_compile app.py'
                                   }
