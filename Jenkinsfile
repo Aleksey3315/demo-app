@@ -1,10 +1,10 @@
 pipeline {
           agent any
-          option {
-                  timestamps()
+          options {
+                   timestamps()
           }
           stages {
-                  steps('Checkout) {
+                  stage('Checkout') {
                                     steps {
                                            checkout scm
                                     }
