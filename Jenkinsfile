@@ -51,12 +51,14 @@ pipeline {
     }
     post {
         always {
-            node {
-                if (fileExists('result.xml')) {
-                    junit 'result.xml'
-                }
-                else {
-                    echo 'Файл result.xml не найден, пропускаем публикацию тестов.'
+            script {
+                node('master') {
+                    if (fileExists('result.xml')) {
+                        junit 'result.xml'
+                    }
+                    else {
+                        echo 'Файл result.xml не найден, пропускаем публикацию тестов.'
+                    }
                 }
             }
         }
