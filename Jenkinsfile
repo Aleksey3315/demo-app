@@ -52,10 +52,9 @@ pipeline {
             }
         }
     }
-
     post {
         always {
-            script {
+            node {
                 if (fileExists('result.xml')) {
                     junit 'result.xml'
                 } else {
