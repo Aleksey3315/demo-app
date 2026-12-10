@@ -1,20 +1,11 @@
 pipeline {
     agent any
-    
-    options {
-        timestamps()
-    }
-    
+    options { timestamps() }
     environment {
         SCANNER_HOME = tool 'sonar-scanner'
     }
-    
     stages {
-        stage('Checkout') {
-            steps {
-                checkout scm
-            }
-        }
+        stage('Checkout') { steps { checkout scm } }
         stage('Setup') {
             steps {
                 sh 'python3 -m venv venv'
@@ -22,13 +13,9 @@ pipeline {
                 sh './venv/bin/pip install -r requirements.txt'
             }
         }
-        
         stage('Build') {
-            steps {
-                sh './venv/bin/python -m py_compile app.py'
-            }
+            steps { sh './venv/bin/python -m py_compile app.py' }
         }
-        
         stage('Test') {
             steps {
                 sh './venv/bin/pytest --junitxml=result.xml --cov=app --cov-report=xml:coverage.xml'
@@ -50,23 +37,8 @@ pipeline {
         }
     }
     post {
-        always {
-            script {
-                node('master') {
-                    if (fileExists('result.xml')) {
-                        junit 'result.xml'
-                    }
-                    else {
-                        echo 'Файл result.xml не найден, пропускаем публикацию тестов.'
-                    }
-                }
-            }
-        }
-        success {
-            echo 'Сборка прошла успешно, Quality Gate пройден'
-        }
-        failure {
-            echo 'Сборка завершилась с ошибкой'
-        }
+        always { junit 'result.xml' }
+        success { echo 'Сборка прошла успешно, Quality Gate пройден' }
+        failure { echo 'Сборка завершилась с ошибкой' }
     }
 }
